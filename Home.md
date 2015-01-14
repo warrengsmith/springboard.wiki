@@ -55,3 +55,96 @@ RAD can now start up again.
 
 ----------
 
+##Using GIT to Merge Code from One Branch to Another##
+
+1/13/2015 2:27:05 PM 
+
+This technique can be used to merge code from any branch to another branch.  In this case we are merging master branch into develop branch for MyProject project using Git Bash.
+
+Start by finding the path to the project using eclipse.  Right click on the project in the Java package explorer and choose Properties, then look at the location.
+
+**Start GIT Bash** - You should see something like this:
+
+    Welcome to Git (version 1.8.0-preview20121022)
+    
+    Run 'git help git' to display the help index.
+    Run 'git help <command>' to display help for specific commands.
+    
+    kahwgs@KAHJAX77917 /c/projects/EGit_Repositories
+
+On my machine it opened in `/c/projects/EGit_Repositories`, so all I had to do was enter the command 
+
+	$ cd MyProject
+
+which resulted in
+
+    kahwgs@KAHJAX77917 /c/projects/EGit_Repositories/MyProject (develop)
+
+**Change branch** - I am in the *develop* branch. You want to be on the branch you are merging into.  If you are on the wrong branch, you can switch using the checkout command
+
+	$ git checkout origin/develop
+
+or 
+
+	$ git checkout origin/master
+
+
+**Check Status** - Next check that everything is clean and nothing is staged by entering command `git status`.  You should get something like:
+    
+    $ git status
+    #On branch develop
+    nothing to commit, working directory clean
+
+**Merge Tool Configuration** - Ensure that you have beyond compare set up for doing code merges:
+
+    $ git config --list
+    core.symlinks=false
+    core.autocrlf=false
+    color.diff=auto
+    color.status=auto
+    color.branch=auto
+    color.interactive=true
+    pack.packsizelimit=2g
+    help.format=html
+    http.sslcainfo=/bin/curl-ca-bundle.crt
+    sendemail.smtpserver=/bin/msmtp.exe
+    diff.astextplain.textconv=astextplain
+    rebase.autosquash=true
+    user.name=warren.smith
+    user.email=wsmith@jalamor.com
+    diff.tool=bc3
+    **difftool.bc3.path=C:\Program Files (x86)\Beyond Compare 3\BCompare.exe**
+    difftool.prompt=false
+    merge.tool=bc3
+    **mergetool.bc3.path=C:\Program Files (x86)\Beyond Compare 3\BCompare.exe**
+    mergetool.prompt=false
+    mergetool.keepbackup=false
+    core.repositoryformatversion=0
+    core.filemode=false
+    core.logallrefupdates=true
+    remote.origin.url=ssh://git@stash.jalamor.com:7999/paym/MyProject.git
+    remote.origin.fetch=+refs/heads/*:refs/remotes/origin/*
+    remote.origin.fetch=refs/tags/*:refs/tags/*
+    remote.origin.push=refs/heads/master:refs/heads/master
+    remote.origin.push=refs/tags/*:refs/tags/*
+    remote.origin.push=refs/heads/develop:refs/heads/develop
+    branch.master.remote=origin
+    branch.master.merge=refs/heads/master
+    branch.develop.merge=refs/heads/develop
+    branch.develop.remote=origin
+
+**Merging** - Use the `git merge master` command to tell Git to merge the master branch into the develop branch. This will auto-merge whatever it can, but there may be some conflicts which require intervention.
+
+**Merge Tool** -When there are conflicts, use command `git mergetool`.  This will open up Beyond Compare (assuming you have it configured correctly) with 4 windows:
+
+
+1. The top left window is the branch you are merging into (in this case develop)
+2. The top right window is the branch you are merging from (in this case master)
+3. The top middle window is the base version (prior to changes in develop or master).
+4. The bottom window version is the merged version that you are creating.  Make the bottom version look like it needs to, then save the merged file.
+
+If there are multiple files that have conflicts, the next file will open in Beyond Compare until they are all taken care of.  If you cannot yet determine how the file should be, you can simply close Beyond Compare and it will take you to the next conflict (if there is one).  Be aware that if you do this, you are in a state of limbo until you get the conflict fixed and a commit pushed.
+
+
+**Git push** - When you have your commit ready to be pushed, use the command `git push origin/develop` or simply go back into your IDE and use the GIT Plugin (which I reccommend).
+
