@@ -8,12 +8,11 @@
 
 Sometimes, static code analyzers will find and report issues that are false positives, or may not be relevant.  For example, the following code was creating a Findbug warning:
 
-`if (polInfo.getPersAutoPolicy() instanceof PersAutoPolicyType){`
+`if (car.getMake() instanceof CarManufacturer){`
 
-There is really nothing wrong with this code in the Payment Service Batch code base, but FindBugs was creating the following report:
+There is really nothing wrong with this code, but FindBugs was creating the following report:
 
-> **BC: instanceof will always return true for all nonnull values in com.usg.billing.batch.service.helper.PolicyInquiryServiceHelper.getBillingSystem(PolInfoType), since all com.unitrin.acord1110.policy10.xml.PersAutoPolicyType are instances of com.unitrin.acord1110.policy10.xml.PersAutoPolicyType**
-
+> **BC: instanceof will always return true for all nonnull values in com.jalamor.cars.service.helper.CarHelper.getCarMake(car), since all com.jalamor.cars.service.helper.CarHelper are instances of com.jalamor.cars.service.helper.CarHelper**
 
 > *This instanceof test will always return true (unless the value being tested is null). Although this is safe, make sure it isn't an indication of some misunderstanding or some other logic error. If you really want to test the value for being null, perhaps it would be clearer to do better to do a null test rather than an instanceof test.*
 
