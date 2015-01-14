@@ -70,7 +70,7 @@ Start by finding the path to the project using eclipse.  Right click on the proj
     Run 'git help git' to display the help index.
     Run 'git help <command>' to display help for specific commands.
     
-    kahwgs@KAHJAX77917 /c/projects/EGit_Repositories
+    wsmith@jalamor /c/projects/EGit_Repositories
 
 On my machine it opened in `/c/projects/EGit_Repositories`, so all I had to do was enter the command 
 
