@@ -32,3 +32,26 @@ To silence this warning (and other like it):
 	`@SuppressFBWarnings(value = "BC", justification = "because we know better")`
 
 5. The import for the `@SuppressFBWarnings` class is `import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;`
+
+----------
+
+##Eclipse Will Not Start Up##
+
+*1/8/2015 9:04:01 AM*
+
+When starting eclipse (RAD) I got a message box pop up that stated that eclipse could not be started and to look at log file `C:\projects\MyProject\.metadata\.log`
+
+The error message I noticed at start up in the log was: 
+
+    !MESSAGE An error occurred while automatically activating bundle org.eclipse.core.resources (1063).
+    !STACK 0
+    org.osgi.framework.BundleException: Exception in org.eclipse.core.resources.ResourcesPlugin.start() of bundle org.eclipse.core.resources.
+
+The message gives a big clue to the problem by telling us the package, and a quick google search revealed that the problem area was the folder `C:\projects\MyProject\.metadata\.plugins\org.eclipse.core.resources`
+
+To get it working, I right clicked on the folder, selected ***properties***, selected the ***Previous Versions*** tab, then selected the folder backup from yesterday (most recent that worked), then hit the ***Restore...*** button.  This pops up a dialog asking `"Are you sure you want to do this, it cannot be undone"`, hit ***Restore*** button and wait for it to finish.  
+
+RAD can now start up again.
+
+----------
+
