@@ -148,3 +148,28 @@ If there are multiple files that have conflicts, the next file will open in Beyo
 
 **Git push** - When you have your commit ready to be pushed, use the command `git push origin/develop` or simply go back into your IDE and use the GIT Plugin (which I reccommend).
 
+----------
+
+##JUnit Tests with Temporary Files
+Sometimes when attempting to write JUnit tests for classes that use files, it's easier to use a real file rather than mocking.  This can be troublesome in itself if you are pushing the code base to an automated build server that does not have the same drives and folder structure as your local machine on which you are writing the tests.  This is where JUnit TemporaryFolder Rule can help.  Simply add the **TemporaryFolder** and **@Rule** annotation to your test class, then use it. At the end of each JUnit test, the folders and files you created will be deleted.  Here's an JUnit/JMockit/Hamcrest example that creates a test file call **myFile.txt**, then adds a couple of lines to it, then removes lines from it:
+
+	@Rule
+	public TemporaryFolder folder = new TemporaryFolder();
+
+	@Test
+	public void testRemoveLastLineOfFile() throws ProcessingException, IOException {
+		final File createdFile = folder.newFile("myFile.txt");
+		FileHelper.appendStringToFile(createdFile, "line 1.\r\n");
+		FileHelper.appendStringToFile(createdFile, "line 2.\r\n");
+		assertThat(FileHelper.readNumberOfLinesInFile(createdFile), is(equalTo(2)));
+		FileHelper.removeLastLineOfFile(createdFile);
+		assertThat(FileHelper.readNumberOfLinesInFile(createdFile), is(equalTo(1)));
+		FileHelper.removeLastLineOfFile(createdFile);
+		assertThat(FileHelper.readNumberOfLinesInFile(createdFile), is(equalTo(0)));
+		int intLength = (int) createdFile.length();
+		assertThat(intLength, is(equalTo(0)));
+	} 
+
+----------
+
+
